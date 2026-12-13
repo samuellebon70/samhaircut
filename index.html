@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMHAIRCUT · Studio barber · Réservation en ligne</title>
+<meta name="description" content="SAMHAIRCUT, studio barber. Réservez votre coupe ou votre barbe en ligne, du lundi au vendredi de 8h30 à 18h30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #111111;
+    --noir-2: #1A1A1A;
+    --noir-3: #242424;
+    --ligne: #333333;
+    --creme: #F2ECE3;
+    --gris: #A8A29A;
+    --or: #A06AF5;
+    --violet: #7A34D4;
+    --violet-fonce: #6B2ABA;
+    
+    --rouge: #E07A6A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", system-ui, sans-serif; background: var(--noir); color: var(--creme); line-height: 1.6; }
+  h1, h2, h3, .logo { font-family: "Oswald", Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; line-height: 1.1; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* En-tête */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(17,17,17,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ligne); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .logo { font-size: 1.6rem; font-weight: 700; text-decoration: none; letter-spacing: .06em; }
+  .logo span { color: var(--or); }
+  nav { display: flex; gap: 28px; align-items: center; }
+  nav a { text-decoration: none; color: var(--gris); font-size: .95rem; }
+  nav a:hover { color: var(--creme); }
+  .btn { display: inline-block; background: var(--violet); color: #FFFFFF !important; text-decoration: none; padding: 13px 24px; border-radius: 4px; font-weight: 600; font-size: .95rem; border: none; cursor: pointer; transition: background .2s; font-family: inherit; }
+  .btn:hover { background: var(--violet-fonce); }
+  .btn-ligne { background: transparent; color: var(--creme) !important; border: 1.5px solid var(--creme); }
+  .btn-ligne:hover { background: var(--creme); color: var(--noir) !important; }
+
+  /* Accueil */
+  .hero { padding: 110px 0 96px; border-bottom: 1px solid var(--ligne); background: radial-gradient(ellipse at 80% 20%, #26133F 0%, var(--noir) 60%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+  .surtitre { text-transform: uppercase; letter-spacing: .18em; font-size: .8rem; font-weight: 600; color: var(--or); margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 5.2rem); margin-bottom: 22px; }
+  .hero h1 span { color: var(--or); }
+  .hero p { font-size: 1.15rem; color: var(--gris); max-width: 30em; margin-bottom: 34px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .horaires { background: var(--noir-2); border: 1px solid var(--ligne); border-radius: 8px; padding: 32px; }
+  .horaires h3 { font-size: 1.3rem; margin-bottom: 20px; color: var(--or); }
+  .horaires ul { list-style: none; display: grid; gap: 12px; }
+  .horaires li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--ligne); padding-bottom: 10px; }
+  .horaires li:last-child { border-bottom: none; padding-bottom: 0; }
+  .horaires li span:first-child { color: var(--gris); }
+  .horaires .ferme { color: var(--gris); }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  .titre-section { margin-bottom: 48px; }
+  .titre-section h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-bottom: 10px; }
+  .titre-section p { color: var(--gris); }
+
+  /* Prestations */
+  .categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .categorie { background: var(--noir-2); border: 1px solid var(--ligne); border-radius: 8px; padding: 30px; }
+  .categorie h3 { font-size: 1.35rem; color: var(--or); margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--ligne); }
+  .ligne-presta { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; }
+  .ligne-presta .nom { font-weight: 500; }
+  .ligne-presta .points { flex: 1; border-bottom: 1px dotted #4A4A4A; transform: translateY(-4px); }
+  .ligne-presta .duree { color: var(--gris); font-size: .88rem; white-space: nowrap; }
+  .ligne-presta .prix { font-family: "Oswald", sans-serif; font-size: 1.25rem; font-weight: 600; color: var(--creme); min-width: 52px; text-align: right; }
+
+  /* Réservation */
+  #reserver { background: var(--noir-2); border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+  .resa { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: start; }
+  form { display: grid; gap: 26px; }
+  fieldset { border: 1px solid var(--ligne); border-radius: 8px; padding: 24px; background: var(--noir); }
+  legend { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .04em; font-size: 1.1rem; padding: 0 8px; color: var(--or); }
+  label { display: block; font-size: .9rem; color: var(--gris); margin-bottom: 6px; }
+  select, input[type=text], input[type=tel], input[type=email], input[type=date], textarea {
+    width: 100%; background: var(--noir-3); color: var(--creme); border: 1px solid var(--ligne); border-radius: 4px; padding: 12px 14px; font: inherit; font-size: 1rem;
+  }
+  select:focus, input:focus, textarea:focus { outline: 2px solid var(--or); outline-offset: 1px; }
+  input[type=date] { color-scheme: dark; }
+  textarea { min-height: 90px; resize: vertical; }
+  .champs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .champs .large { grid-column: 1 / -1; }
+  .supp { display: grid; gap: 10px; margin-top: 18px; }
+  .supp-titre { font-size: .9rem; color: var(--gris); margin-top: 4px; }
+  .case { display: flex; align-items: center; gap: 12px; background: var(--noir-3); border: 1px solid var(--ligne); border-radius: 4px; padding: 12px 14px; cursor: pointer; color: var(--creme); margin: 0; }
+  .case input { width: 18px; height: 18px; accent-color: var(--violet); }
+  .case .nom { flex: 1; }
+  .case .info { color: var(--gris); font-size: .88rem; }
+  .erreur { color: var(--rouge); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+  .aide { color: var(--gris); font-size: .85rem; margin-top: 8px; }
+
+  .recap { position: sticky; top: 96px; background: var(--noir); border: 1px solid var(--violet); border-radius: 8px; padding: 28px; }
+  .recap h3 { font-size: 1.3rem; margin-bottom: 18px; }
+  .recap ul { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; min-height: 28px; }
+  .recap li { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; }
+  .recap li span:last-child { white-space: nowrap; }
+  .recap .vide { color: var(--gris); }
+  .recap .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--ligne); padding-top: 14px; margin-bottom: 6px; }
+  .recap .total b { font-family: "Oswald", sans-serif; font-size: 2rem; color: var(--or); }
+  .recap .meta { color: var(--gris); font-size: .92rem; margin-bottom: 4px; }
+  .recap .btn { width: 100%; margin-top: 20px; font-size: 1rem; padding: 15px; }
+  .recap .note { color: var(--gris); font-size: .82rem; margin-top: 12px; }
+
+  .merci { display: none; background: var(--noir); border: 1px solid var(--or); border-radius: 8px; padding: 40px; text-align: center; max-width: 620px; margin: 0 auto; }
+  .merci h3 { font-size: 1.8rem; color: var(--or); margin-bottom: 12px; }
+  .merci p { color: var(--gris); margin-bottom: 20px; }
+  .honey { position: absolute; left: -9999px; }
+
+  .agenda { background: var(--noir); border: 1px solid var(--ligne); border-radius: 8px; min-height: 640px; overflow: hidden; }
+  #cal-inline { width: 100%; min-height: 640px; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .contact div { background: var(--noir-2); border: 1px solid var(--ligne); border-radius: 8px; padding: 26px; }
+  .contact h3 { font-size: 1.05rem; color: var(--or); margin-bottom: 8px; }
+  .contact p, .contact a { color: var(--gris); text-decoration: none; }
+  .contact a:hover { color: var(--creme); }
+
+  footer { border-top: 1px solid var(--ligne); padding: 28px 0; text-align: center; color: var(--gris); font-size: .9rem; }
+
+  @media (max-width: 860px) {
+    nav a:not(.btn) { display: none; }
+    .hero { padding: 64px 0; }
+    .hero .wrap, .resa { grid-template-columns: 1fr; }
+    .recap { position: static; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 520px) {
+    .champs { grid-template-columns: 1fr; }
+    .categorie { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">SAM<span>HAIRCUT</span></a>
+    <nav>
+      <a href="#prestations">Prestations</a>
+      <a href="#contact">Contact</a>
+      <a href="#reserver" class="btn">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== ACCUEIL ===================== -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="surtitre">Studio barber · Sur rendez-vous</p>
+      <h1>SAM<span>HAIRCUT</span></h1>
+      <p>Coupe, barbe ou transformation complète : choisissez votre prestation et votre créneau, on s'occupe du reste.</p>
+      <div class="actions">
+        <a href="#reserver" class="btn">Prendre rendez-vous</a>
+        <a href="#prestations" class="btn btn-ligne">Voir les tarifs</a>
+      </div>
+    </div>
+    <div class="horaires">
+      <h3>Horaires</h3>
+      <ul>
+        <li><span>Lundi – Vendredi</span><span>8h30 – 18h30</span></li>
+        <li><span>Samedi</span><span class="ferme">Fermé</span></li>
+        <li><span>Dimanche</span><span class="ferme">Fermé</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PRESTATIONS ===================== -->
+<section id="prestations">
+  <div class="wrap">
+    <div class="titre-section">
+      <h2>Prestations &amp; tarifs</h2>
+      <p>Les prestations supplémentaires s'ajoutent à votre prestation principale.</p>
+    </div>
+    <div class="categories" id="liste-prestations"></div>
+  </div>
+</section>
+
+<!-- ===================== RÉSERVATION ===================== -->
+<section id="reserver">
+  <div class="wrap">
+    <div class="titre-section">
+      <h2>Réserver</h2>
+      <p>Choisissez votre prestation, puis le jour et l'heure. Vous recevez la confirmation par e-mail immédiatement.</p>
+    </div>
+
+    <div class="agenda">
+      <div id="cal-inline"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="titre-section"><h2>Contact</h2></div>
+    <!-- ✏️ À MODIFIER : l'adresse, le téléphone et l'e-mail du salon -->
+    <div class="contact">
+      <div><h3>Adresse</h3><p>[Adresse du salon]<br>[Code postal et ville]</p></div>
+      <div><h3>Téléphone</h3><a href="tel:+33600000000">[06 00 00 00 00]</a></div>
+      <div><h3>E-mail</h3><a href="mailto:contact@exemple.fr">[contact@exemple.fr]</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="annee"></span> SAMHAIRCUT · Studio barber</div>
+</footer>
+
+<script>
+/* ✏️ Ton identifiant Cal.com (ce qui vient après cal.com/ dans ton lien) */
+const CAL_LINK = "samhaircut31";
+/* Couleur des boutons dans l'agenda */
+const COULEUR_AGENDA = "#7A34D4";
+
+/* ✏️ Prestations affichées sur le site : [nom, prix en €, durée en minutes]
+   (les réservations, elles, utilisent les prestations créées dans Cal.com) */
+const CATEGORIES = [
+  { nom: "Prestation Prestige", items: [
+    ["Coupe ou barbe prestige", 35, 60],
+    ["Coupe étudiante prestige", 25, 60],
+    ["Coupe + barbe prestige", 45, 90],
+  ]},
+  { nom: "Prestation Premium", items: [
+    ["Coupe + barbe premium", 95, 135],
+    ["Coupe ou barbe premium", 85, 105],
+  ]},
+  { nom: "Prestation Transformation", items: [
+    ["Coupe ou barbe transfo", 55, 90],
+    ["Coupe + barbe transfo", 65, 120],
+  ]},
+  { nom: "Prestations supplémentaires", supplement: true, items: [
+    ["Black masque", 15, 10],
+    ["Design", 5, 5],
+    ["Bouc et moustache", 5, 10],
+  ]},
+];
+
+const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtDuree = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? String(r).padStart(2, "0") : "") : r + " min"; };
+
+document.getElementById("annee").textContent = new Date().getFullYear();
+
+document.getElementById("liste-prestations").innerHTML = CATEGORIES.map((c) =>
+  '<div class="categorie"><h3>' + esc(c.nom) + "</h3>" +
+  c.items.map(([n, p, d]) =>
+    '<div class="ligne-presta"><span class="nom">' + esc(n) + '</span><span class="points"></span>' +
+    '<span class="duree">' + fmtDuree(d) + '</span><span class="prix">' + p + " €</span></div>"
+  ).join("") + "</div>"
+).join("");
+
+/* Agenda Cal.com (code d'intégration officiel) */
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", { origin: "https://cal.com" });
+Cal("inline", { elementOrSelector: "#cal-inline", calLink: CAL_LINK, layout: "month_view", config: { theme: "dark" } });
+Cal("ui", { theme: "dark", styles: { branding: { brandColor: COULEUR_AGENDA } }, hideEventTypeDetails: false, layout: "month_view" });
+</script>
+</body>
+</html>
